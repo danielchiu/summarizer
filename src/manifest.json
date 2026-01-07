@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Element Summarizer",
   "description": "Highlight any part of a page and get a ChatGPT summary of its text.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "permissions": [
     "activeTab",
     "storage",
