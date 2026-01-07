@@ -94,11 +94,10 @@ async function summarisePossiblyLarge(apiKey, fullText, model, nSent, customProm
   }
   if (buf) chunks.push(buf);
 
-  /* 2. summarise each chunk sequentially (could be parallel) */
-  const partials = [];
-  for (const c of chunks) {
-    partials.push(await summarizeChunk(apiKey, c, model, nSent, customPrompt));
-  }
+  /* 2. summarise chunks in parallel for faster processing */
+  const partials = await Promise.all(
+    chunks.map(c => summarizeChunk(apiKey, c, model, nSent, customPrompt))
+  );
 
   /* 3. merge – ask the model once more to compress the partial summaries */
   const mergePrompt = partials.map((s,i)=>`Chunk ${i+1}:\n${s}`).join("\n\n");
